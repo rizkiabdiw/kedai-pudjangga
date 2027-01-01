@@ -155,6 +155,7 @@ CREATE TABLE transaksi (
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at DATETIME NULL,
   paid_at DATETIME NULL,
+  selesai_at DATETIME NULL COMMENT 'Waktu pesanan diserahkan ke pelanggan',
   INDEX idx_status (status),
   INDEX idx_paid (paid_at),
   CONSTRAINT fk_trx_user FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE SET NULL,

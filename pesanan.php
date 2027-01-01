@@ -86,13 +86,6 @@ function order_card(array $o, array $items): string
                             class="bi bi-printer me-1"></i>Cetak</a>
                     <button class="btn btn-primary btn-sm ms-auto" data-act="finish_order" data-id="<?= (int)$o['id'] ?>"><i
                             class="bi bi-bag-check me-1"></i>Tandai Selesai</button>
-                <?php elseif ($o['status'] === 'lunas'): ?>
-                    <span class="badge badge-soft-success align-self-center"><i class="bi bi-check2-circle me-1"></i>Lunas ·
-                        <?= e(metode_label($o['metode_bayar'])) ?></span>
-                    <a class="btn btn-soft btn-sm" target="_blank" href="nota.php?id=<?= (int)$o['id'] ?>&print=1"><i
-                            class="bi bi-printer me-1"></i>Cetak</a>
-                    <button class="btn btn-primary btn-sm ms-auto" data-act="finish_order" data-id="<?= (int)$o['id'] ?>"><i
-                            class="bi bi-bag-check me-1"></i>Tandai Selesai</button>
                 <?php else: ?>
                     <button class="btn btn-outline-danger btn-sm" data-act="delete_order" data-id="<?= (int)$o['id'] ?>"><i
                             class="bi bi-trash"></i></button>
@@ -115,8 +108,6 @@ include __DIR__ . '/includes/layout_top.php';
     <div>
         <h1>Pesanan</h1>
         <p>Pesanan masuk dari E-Menu QR Code dan pesanan tersimpan (open bill).</p>
-        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabSiap">Siap Diserahkan
-                <span class="badge bg-success ms-1"><?= count($siap) ?></span></button></li>
     </div>
     <a href="kasir.php" class="btn btn-primary"><i class="bi bi-plus-lg me-1"></i>Pesanan Baru</a>
 </div>
@@ -126,6 +117,8 @@ include __DIR__ . '/includes/layout_top.php';
             <span class="badge bg-danger ms-1"><?= count($masuk) ?></span></button></li>
     <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabSimpan">Pesanan Tersimpan
             <span class="badge bg-secondary ms-1"><?= count($simpan) ?></span></button></li>
+    <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#tabSiap">Siap Diserahkan
+            <span class="badge bg-success ms-1"><?= count($siap) ?></span></button></li>
 </ul>
 <div class="tab-content">
     <div class="tab-pane fade show active" id="tabMasuk">
@@ -159,7 +152,6 @@ include __DIR__ . '/includes/layout_top.php';
             <div class="row g-3"><?php foreach ($siap as $o) echo order_card($o, $details[$o['id']] ?? []); ?></div>
         <?php endif; ?>
     </div>
-</div>
 </div>
 <?php
 $inlineScript = <<<'JS'
